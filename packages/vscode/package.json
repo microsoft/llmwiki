@@ -244,8 +244,8 @@
       "properties": {
         "llmwiki.modelFamily": {
           "type": "string",
-          "default": "claude-opus-4.6",
-          "description": "Preferred GitHub Copilot model family for LLM-powered ingestion. Run \"LLM Wiki: Select Model\" from the Command Palette to pick from installed Copilot models. Falls back to any available Copilot model when the requested family is unavailable. Leave blank to always use the first available Copilot model."
+          "default": "gpt-6.2-sol",
+          "description": "Preferred GitHub Copilot model family for LLM-powered ingestion. If unavailable, LLM Wiki tries gpt-6.2-sol, then any available Copilot model. Change it with \"LLM Wiki: Select Model\" from the Command Palette or edit llmwiki.modelFamily in Settings. Leave blank to use any available Copilot model."
         }
       }
     }

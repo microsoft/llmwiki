@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 
 const CONFIG_SECTION = 'llmwiki';
 const MODEL_FAMILY_KEY = 'modelFamily';
+const DEFAULT_MODEL_FAMILY = 'gpt-6.2-sol';
 
 /**
  * Read the user's preferred Copilot model family from the `llmwiki.modelFamily`
@@ -17,9 +18,9 @@ export function getConfiguredModelFamily(): string | undefined {
 /**
  * Resolve the Copilot chat model to use.
  *
- * Tries the configured family first (default `claude-opus-4.6`), then falls
- * back to any available Copilot model. Returns `undefined` if no Copilot
- * model is available at all.
+ * Tries the configured family first (default `gpt-6.2-sol`), then falls back
+ * to `gpt-6.2-sol` for an unavailable custom family, and finally to any
+ * available Copilot model. Returns `undefined` if none are available.
  *
  * @param outputChannel Optional channel used for diagnostic logging.
  */
@@ -36,10 +37,32 @@ export async function selectPreferredModel(
         return preferred[0];
       }
       outputChannel?.appendLine(
-        `[model] Configured family "${family}" is not available — falling back to any Copilot model`,
+        family === DEFAULT_MODEL_FAMILY
+          ? `[model] Configured family "${family}" is not available — falling back to any Copilot model`
+          : `[model] Configured family "${family}" is not available — falling back to ${DEFAULT_MODEL_FAMILY}`,
       );
     } catch (err) {
       outputChannel?.appendLine(`[model] selectChatModels failed for "${family}": ${String(err)}`);
+    }
+  }
+
+  if (family && family !== DEFAULT_MODEL_FAMILY) {
+    try {
+      const fallback = await vscode.lm.selectChatModels({
+        vendor: 'copilot',
+        family: DEFAULT_MODEL_FAMILY,
+      });
+      if (fallback.length > 0) {
+        outputChannel?.appendLine(`[model] Using fallback model: ${fallback[0].family}`);
+        return fallback[0];
+      }
+      outputChannel?.appendLine(
+        `[model] Fallback family "${DEFAULT_MODEL_FAMILY}" is not available — trying any Copilot model`,
+      );
+    } catch (err) {
+      outputChannel?.appendLine(
+        `[model] Fallback selectChatModels failed for "${DEFAULT_MODEL_FAMILY}": ${String(err)}`,
+      );
     }
   }
 
