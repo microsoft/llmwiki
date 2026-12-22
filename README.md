@@ -143,7 +143,7 @@ VS Code [deprecated chat participants](https://code.visualstudio.com/api/extensi
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `llmwiki.modelFamily` | `claude-opus-4.6` | Preferred GitHub Copilot model family for LLM-powered ingestion. Falls back to any available Copilot model when the requested family isn't installed; leave blank to always use the first available model. Run **LLM Wiki: Select Model** to pick one interactively. |
+| `llmwiki.modelFamily` | `gpt-6.2-sol` | Preferred GitHub Copilot model family for LLM-powered ingestion. If a custom family isn't installed, LLM Wiki falls back to `gpt-6.2-sol`, then any available Copilot model. To change it, run **LLM Wiki: Select Model** from the Command Palette or edit `llmwiki.modelFamily` in VS Code Settings. Leave blank to use any available model. |
 
 ## MCP Server
 
